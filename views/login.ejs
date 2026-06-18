@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>login</title>
+    <%-include('./partials/style')%>
+</head>
+<body>
+    <div class="outer-container">
+    <div class="container">
+        <h2>login</h2>
+    <form method="post" action="http://localhost:3000/login">
+        <input type="email" name="email" placeholder="enter your email"/><br><br>
+        <input type="password" name="password" placeholder="enter your password"/><br><br>
+        <input type="submit" value="Login">
+    </form>
+    <%if(message){%>
+        <p><%= message %></p>
+        <a href="/signup">signup</a>
+    <% } %>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <%-include('./partials/style')%>
+</head>
+<body>
+    <%-include('./partials/topbar')%>
+    <div class="sort-blogs">
+        <label for="sort">Sort By: </label>
+        <select name="" id="sort" onchange="window.location.href='/?page=<%=page%>&sort='+this.value">
+            <option value="title" <% if(sort === 'title'){%>selected<%}%> >Title</option>
+            <option value="createdAt"  <% if(sort === 'createdAt'){%>selected<%}%> >Date</option>
+        </select>
+    </div>
+    <div class="blog-section">
+    <%
+     if(data.length > 0){
+        for(let i=0;i<data.length;i++){
+    %>
+    <div class="blog-card">
+        <div class="blog-title"><%= data[i].title %></div>
+        <div class="blog-body"><%= data[i].body %></div>
+    </div>
+    <% }} %>
+    </div>
+    <div class="pagination">
+        <% for(let i=1;i<=pages;i++) { %>
+            <a href="/?page=<%=i%>"><%=i%></a>
+        <% } %>
+    </div>
+</body>
+</html>

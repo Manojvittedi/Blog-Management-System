@@ -1,0 +1,15 @@
+<div class="top-bar">
+        <div class="tabs">
+            <div class="tab"><a href="/home">Home</a></div>
+            <% if(locals.isAuthenticated){%>
+            <div class="tab"><a href="/myBlogs">myBlogs</a></div>
+            <% } %>
+        </div>
+        <div class="logout">
+            <% if(locals.isAuthenticated){%>
+                <a href="/logout">logout</a>
+            <% }else{ %>
+                <a href="/login">login</a>
+            <% } %>
+        </div>
+    </div>

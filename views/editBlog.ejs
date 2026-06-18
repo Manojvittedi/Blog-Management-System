@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add blog</title>
+    <%-include('./partials/style')%>
+</head>
+<body>
+    <%-include('./partials/topbar')%>
+    <div class="outer-container">
+    <div class="container">
+        <h3>add blog</h3>
+        <form method="post" action="http://localhost:3000/updateBlog?blogId=<%= data._id%>">
+            <input type="text" value="<%= data.title%>" name="title" placeholder="enter blog title">
+            <br><br>
+            <textarea name="body" id="" placeholder="enter blog body"><%= data.body %></textarea>
+            <br><br>
+            <input type="submit" value="Update">
+        </form>
+        <%if(message){%>
+            <p><%= message %></p>
+        <% } %>
+    </div>
+    </div>
+</body>
+</html>
